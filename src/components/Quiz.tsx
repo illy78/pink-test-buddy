@@ -87,7 +87,7 @@ const Quiz = ({ questions, badge, badgeEmoji, isFinalLevel, onPass, onGoToNextLe
             <div className="mt-6">
               <button
                 onClick={() => onGoToNextLevel?.()}
-                className="text-sm text-primary italic underline hover:opacity-80 transition"
+                className="text-sm text-primary italic hover:opacity-80 transition"
               >
                 {isFinalLevel
                   ? "🌟 Tu as tout maîtrisé ! Tu es un vrai pro du test !"
