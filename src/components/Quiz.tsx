@@ -84,14 +84,16 @@ const Quiz = ({ questions, badge, badgeEmoji, isFinalLevel, onPass, onGoToNextLe
             <div className="inline-flex items-center gap-2 bg-primary text-primary-foreground px-6 py-3 rounded-full text-lg font-bold animate-pulse-pink">
               {badgeEmoji} {badge}
             </div>
-            <button
-              onClick={() => onGoToNextLevel?.()}
-              className="text-sm text-primary mt-4 italic underline hover:opacity-80 transition"
-            >
-              {isFinalLevel
-                ? "🌟 Tu as tout maîtrisé ! Tu es un vrai pro du test !"
-                : "🚀 Bravo ! Continue ton aventure avec le niveau suivant →"}
-            </button>
+            <div className="mt-6">
+              <button
+                onClick={() => onGoToNextLevel?.()}
+                className="text-sm text-primary italic underline hover:opacity-80 transition"
+              >
+                {isFinalLevel
+                  ? "🌟 Tu as tout maîtrisé ! Tu es un vrai pro du test !"
+                  : "🚀 Bravo ! Continue ton aventure avec le niveau suivant →"}
+              </button>
+            </div>
           </>
         )}
         {!passed && (
