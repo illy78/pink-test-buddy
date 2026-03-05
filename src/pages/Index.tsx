@@ -1,5 +1,6 @@
 import { useState } from "react";
-import { Lock, BookOpen, Bot, Calendar } from "lucide-react";
+import { useNavigate } from "react-router-dom";
+import { Lock, BookOpen, Bot, Calendar, ArrowLeft } from "lucide-react";
 import ConceptCard from "@/components/ConceptCard";
 import Quiz from "@/components/Quiz";
 import { levels } from "@/data/concepts";
@@ -24,6 +25,7 @@ const LEVEL_ICONS = ["🌱", "🚀", "👑"];
 const DAYS = ["Lun", "Mar", "Mer", "Jeu", "Ven", "Sam", "Dim"];
 
 const Index = () => {
+  const navigate = useNavigate();
   const [activeTab, setActiveTab] = useState<TabId>("learn");
   const [activeLevel, setActiveLevel] = useState(1);
   const [unlockedLevels, setUnlockedLevels] = useState<Set<number>>(new Set([1]));
@@ -52,7 +54,10 @@ const Index = () => {
     <div className="min-h-screen bg-background pb-24">
       {/* Header */}
       <header className="sticky top-0 z-10 bg-card/80 backdrop-blur-md border-b border-border">
-        <div className="max-w-2xl mx-auto px-4 py-4 flex items-center justify-center gap-3">
+        <div className="max-w-2xl mx-auto px-4 py-4 flex items-center gap-3">
+          <button onClick={() => navigate("/")} className="p-2 rounded-full hover:bg-accent transition-colors">
+            <ArrowLeft size={20} className="text-foreground" />
+          </button>
           <div className="flex flex-col items-center">
             <div className="w-14 h-14 rounded-full border-[3px] border-primary bg-card flex items-center justify-center text-3xl shadow-md animate-pulse-pink">
               {BADGE_CONFIG[Math.max(...Array.from(unlockedLevels))].emoji}
