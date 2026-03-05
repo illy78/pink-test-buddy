@@ -1,6 +1,7 @@
 import { useState, useEffect } from "react";
 import { useNavigate } from "react-router-dom";
 import { Lock } from "lucide-react";
+import illyAvatar from "@/assets/illy-avatar.jpg";
 
 interface Bubble {
   id: string;
