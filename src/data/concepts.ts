@@ -50,4 +50,22 @@ export const levels: Level[] = [
       { emoji: "📊", title: "Le Jeu de Données", description: "C'est la liste d'informations qu'on utilise pour tester.", example: "Une liste de faux noms et de faux emails." },
     ],
   },
+  {
+    id: 3,
+    label: "Maître du Test",
+    badge: "Maître du Test",
+    badgeEmoji: "👑",
+    concepts: [
+      { emoji: "🔌", title: "Le Test d'API", description: "C'est vérifier que les \"tuyaux\" cachés entre deux applications fonctionnent bien (même si on ne voit rien à l'écran)." },
+      { emoji: "🗄️", title: "La Base de Données", description: "C'est le grand carnet où l'application note tout. On teste si elle n'oublie rien." },
+      { emoji: "🔒", title: "Le Test de Sécurité", description: "C'est essayer de \"cambrioler\" l'application (gentiment) pour voir si les voleurs peuvent entrer." },
+      { emoji: "💀", title: "Le Bug Critique", description: "C'est la plus grosse erreur possible.", example: "L'application s'arrête net et ne veut plus s'ouvrir." },
+      { emoji: "👻", title: "La Régression", description: "C'est quand un vieux bug qu'on avait réparé revient faire coucou. Pas cool !" },
+      { emoji: "📱", title: "Le Test de Compatibilité", description: "Vérifier que l'appli marche sur un iPhone, un Samsung et un vieil ordinateur." },
+      { emoji: "🧪", title: "L'Environnement de Test", description: "C'est une copie de l'application faite exprès pour faire des bêtises sans casser la vraie appli des clients." },
+      { emoji: "📝", title: "Le Rapport de Test", description: "C'est le papier final qui dit : \"J'ai tout testé, voilà ce qui marche et ce qui ne marche pas.\"" },
+      { emoji: "🏋️", title: "Le Test de Charge", description: "C'est mettre des tonnes de poids sur l'appli pour voir quand elle finit par craquer." },
+      { emoji: "🛤️", title: "Le Test de Bout en Bout (E2E)", description: "C'est tester tout le chemin, du début à la toute fin, sans s'arrêter." },
+    ],
+  },
 ];
