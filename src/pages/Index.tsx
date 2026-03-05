@@ -95,15 +95,15 @@ const Index = () => {
                 <ConceptCard number={i + 1} {...concept} />
               </div>
             ))}
-            <div className="pt-4 animate-fade-in-up" style={{ animationDelay: `${level.concepts.length * 60}ms` }}>
+            <div className="pt-6 flex flex-col items-center animate-fade-in-up" style={{ animationDelay: `${level.concepts.length * 60}ms` }}>
               <button
                 onClick={() => setActiveTab("quiz")}
-                className="w-full py-3 rounded-xl bg-primary text-primary-foreground font-bold text-sm shadow-md hover:opacity-90 transition-all animate-pulse-pink"
+                className="text-primary hover:scale-110 transition-transform animate-pulse-pink"
+                aria-label="Passer le quiz"
               >
-                {activeLevel < levels.length
-                  ? "Passer le Quiz pour débloquer le niveau suivant 🏆"
-                  : "Passer le Quiz final et devenir Maître 👑"}
+                <Heart className="fill-primary" size={36} />
               </button>
+              <span className="text-xs text-muted-foreground mt-1">Quiz for next level</span>
             </div>
           </div>
         )}
