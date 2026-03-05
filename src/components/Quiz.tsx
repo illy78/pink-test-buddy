@@ -13,6 +13,7 @@ interface QuizProps {
   badgeEmoji: string;
   isFinalLevel?: boolean;
   onPass?: () => void;
+  onGoToNextLevel?: () => void;
 }
 
 const firePinkConfetti = () => {
