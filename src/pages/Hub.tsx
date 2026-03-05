@@ -47,10 +47,8 @@ const Hub = () => {
       {/* Orbit area */}
       <div className="relative w-[400px] h-[400px] flex items-center justify-center">
         {/* Central avatar */}
-        <div className="absolute z-10 w-28 h-28 rounded-full border-4 border-primary bg-card shadow-xl flex items-center justify-center overflow-hidden animate-pulse-pink">
-          <div className="w-full h-full bg-gradient-to-br from-primary/20 to-accent/30 flex items-center justify-center">
-            <span className="text-5xl">🌸</span>
-          </div>
+        <div className="absolute z-10 w-28 h-28 rounded-full border-4 border-primary shadow-xl overflow-hidden animate-pulse-pink">
+          <img src={illyAvatar} alt="Illy" className="w-full h-full object-cover" />
         </div>
 
         {/* Floating bubbles */}
