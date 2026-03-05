@@ -14,12 +14,17 @@ const tabs = [
 type TabId = (typeof tabs)[number]["id"] | "quiz";
 
 const BADGE_CONFIG: Record<number, { emoji: string; label: string }> = {
-  1: { emoji: "📖", label: "Débutant" },
-  2: { emoji: "🗺️", label: "Intermédiaire" },
-  3: { emoji: "👑", label: "Expert" },
+  1: { emoji: "📖", label: "Apprenti" },
+  2: { emoji: "🗺️", label: "Explorateur" },
+  3: { emoji: "✈️", label: "Voyageur" },
+  4: { emoji: "⚔️", label: "Aventurier" },
+  5: { emoji: "🛡️", label: "Chevalier" },
+  6: { emoji: "🧙", label: "Sage" },
+  7: { emoji: "📚", label: "Érudit" },
+  8: { emoji: "🏆", label: "Champion" },
+  9: { emoji: "⭐", label: "Légende" },
+  10: { emoji: "👑", label: "Maître" },
 };
-
-const LEVEL_ICONS = ["🌱", "🚀", "👑"];
 
 interface NotebookWord {
   id: number;
