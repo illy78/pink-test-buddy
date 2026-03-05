@@ -93,7 +93,7 @@ const Index = () => {
                       <Lock className="text-muted-foreground" size={20} />
                     </div>
                   )}
-                  <span className="block text-lg">{LEVEL_ICONS[l.id - 1]}</span>
+                  <span className="block text-lg">{unlocked ? BADGE_CONFIG[l.id].emoji : LEVEL_ICONS[l.id - 1]}</span>
                   <span className="block text-xs mt-0.5">Niveau {l.id}</span>
                   <span className="block text-xs">{l.label}</span>
                 </button>
