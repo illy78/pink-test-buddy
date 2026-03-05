@@ -1,0 +1,40 @@
+import type { QuizQuestion } from "@/components/Quiz";
+
+export const verbQuizzesByLevel: Record<number, QuizQuestion[]> = {
+  1: [
+    { question: "Quel est le prétérit de 'Be' ?", options: ["Was / Were", "Been", "Beed", "Beed / Beed"], correct: 0 },
+    { question: "Quel est le participe passé de 'Have' ?", options: ["Haved", "Has", "Had", "Having"], correct: 2 },
+    { question: "Comment traduit-on 'Go' ?", options: ["Faire", "Aller", "Voir", "Venir"], correct: 1 },
+    { question: "Quel est le prétérit de 'Eat' ?", options: ["Eated", "Eaten", "Ate", "Et"], correct: 2 },
+    { question: "Quel est le participe passé de 'See' ?", options: ["Saw", "Seed", "Seeing", "Seen"], correct: 3 },
+    { question: "Quel est le prétérit de 'Speak' ?", options: ["Speaked", "Spoken", "Spoke", "Speaken"], correct: 2 },
+    { question: "Comment traduit-on 'Write' ?", options: ["Lire", "Écrire", "Parler", "Boire"], correct: 1 },
+    { question: "Quel est le participe passé de 'Drink' ?", options: ["Drank", "Drinked", "Drunk", "Drinking"], correct: 2 },
+    { question: "Quel est le prétérit de 'Come' ?", options: ["Comed", "Come", "Came", "Coming"], correct: 2 },
+    { question: "Quel est le participe passé de 'Do' ?", options: ["Did", "Does", "Done", "Doing"], correct: 2 },
+  ],
+  2: [
+    { question: "Quel est le prétérit de 'Take' ?", options: ["Taked", "Taken", "Took", "Taking"], correct: 2 },
+    { question: "Quel est le participe passé de 'Give' ?", options: ["Gave", "Gived", "Given", "Giving"], correct: 2 },
+    { question: "Comment traduit-on 'Know' ?", options: ["Connaître", "Savoir", "Penser", "Trouver"], correct: 1 },
+    { question: "Quel est le prétérit de 'Think' ?", options: ["Thinked", "Thought", "Thunk", "Thinking"], correct: 1 },
+    { question: "Quel est le participe passé de 'Find' ?", options: ["Finded", "Finds", "Finding", "Found"], correct: 3 },
+    { question: "Quel est le prétérit de 'Buy' ?", options: ["Buyed", "Bought", "Buyt", "Buying"], correct: 1 },
+    { question: "Comment traduit-on 'Tell' ?", options: ["Écouter", "Dire / Raconter", "Crier", "Chanter"], correct: 1 },
+    { question: "Quel est le participe passé de 'Bring' ?", options: ["Bringed", "Brang", "Brought", "Bringing"], correct: 2 },
+    { question: "Quel est le prétérit de 'Begin' ?", options: ["Begined", "Begun", "Began", "Beginning"], correct: 2 },
+    { question: "Quel est le participe passé de 'Break' ?", options: ["Breaked", "Broke", "Broken", "Breaking"], correct: 2 },
+  ],
+  3: [
+    { question: "Quel est le prétérit de 'Choose' ?", options: ["Choosed", "Chosen", "Chose", "Choosing"], correct: 2 },
+    { question: "Quel est le participe passé de 'Forget' ?", options: ["Forgot", "Forgeted", "Forgotten", "Forgetted"], correct: 2 },
+    { question: "Comment traduit-on 'Grow' ?", options: ["Cacher", "Grandir", "Nager", "Perdre"], correct: 1 },
+    { question: "Quel est le prétérit de 'Hide' ?", options: ["Hided", "Hidden", "Hid", "Hiding"], correct: 2 },
+    { question: "Quel est le participe passé de 'Lose' ?", options: ["Losed", "Losing", "Losen", "Lost"], correct: 3 },
+    { question: "Quel est le prétérit de 'Sing' ?", options: ["Singed", "Sung", "Sang", "Singing"], correct: 2 },
+    { question: "Comment traduit-on 'Swim' ?", options: ["Courir", "Voler", "Nager", "Marcher"], correct: 2 },
+    { question: "Quel est le participe passé de 'Throw' ?", options: ["Throwed", "Threw", "Throwing", "Thrown"], correct: 3 },
+    { question: "Quel est le prétérit de 'Wear' ?", options: ["Weared", "Worn", "Wore", "Wearing"], correct: 2 },
+    { question: "Quel est le participe passé de 'Win' ?", options: ["Winned", "Wined", "Won", "Winning"], correct: 2 },
+  ],
+};
