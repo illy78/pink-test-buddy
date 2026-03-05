@@ -13,6 +13,12 @@ const tabs = [
 
 type TabId = (typeof tabs)[number]["id"];
 
+const BADGE_CONFIG: Record<number, { emoji: string; label: string }> = {
+  1: { emoji: "🐱", label: "Débutant" },
+  2: { emoji: "🐈", label: "Intermédiaire" },
+  3: { emoji: "🐯", label: "Expert" },
+};
+
 const LEVEL_ICONS = ["🌱", "🚀", "👑"];
 
 const Index = () => {
