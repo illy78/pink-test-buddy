@@ -98,7 +98,7 @@ const Index = () => {
             <div className="pt-4 animate-fade-in-up" style={{ animationDelay: `${level.concepts.length * 60}ms` }}>
               <button
                 onClick={() => setActiveTab("quiz")}
-                className="w-full py-5 rounded-2xl bg-primary text-primary-foreground font-extrabold text-lg shadow-lg hover:opacity-90 transition-all animate-pulse-pink"
+                className="w-full py-3 rounded-xl bg-primary text-primary-foreground font-bold text-sm shadow-md hover:opacity-90 transition-all animate-pulse-pink"
               >
                 {activeLevel < levels.length
                   ? "Passer le Quiz pour débloquer le niveau suivant 🏆"
