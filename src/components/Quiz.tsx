@@ -1,4 +1,5 @@
 import { useState } from "react";
+import confetti from "canvas-confetti";
 
 export interface QuizQuestion {
   question: string;
@@ -10,9 +11,34 @@ interface QuizProps {
   questions: QuizQuestion[];
   badge: string;
   badgeEmoji: string;
+  isFinalLevel?: boolean;
 }
 
-const Quiz = ({ questions, badge, badgeEmoji }: QuizProps) => {
+const firePinkConfetti = () => {
+  const duration = 3000;
+  const end = Date.now() + duration;
+
+  const frame = () => {
+    confetti({
+      particleCount: 4,
+      angle: 60,
+      spread: 70,
+      origin: { x: 0, y: 0.7 },
+      colors: ["#e84393", "#fd79a8", "#fab1a0", "#ffffff", "#ff6b9d"],
+    });
+    confetti({
+      particleCount: 4,
+      angle: 120,
+      spread: 70,
+      origin: { x: 1, y: 0.7 },
+      colors: ["#e84393", "#fd79a8", "#fab1a0", "#ffffff", "#ff6b9d"],
+    });
+    if (Date.now() < end) requestAnimationFrame(frame);
+  };
+  frame();
+};
+
+const Quiz = ({ questions, badge, badgeEmoji, isFinalLevel }: QuizProps) => {
   const [currentQ, setCurrentQ] = useState(0);
   const [selected, setSelected] = useState<number | null>(null);
   const [score, setScore] = useState(0);
@@ -29,6 +55,9 @@ const Quiz = ({ questions, badge, badgeEmoji }: QuizProps) => {
         setCurrentQ((c) => c + 1);
         setSelected(null);
       } else {
+        const finalScore = score + (idx === q.correct ? 1 : 0);
+        const passed = finalScore >= Math.ceil(questions.length * 0.6);
+        if (passed && isFinalLevel) firePinkConfetti();
         setFinished(true);
       }
     }, 1200);
@@ -40,7 +69,7 @@ const Quiz = ({ questions, badge, badgeEmoji }: QuizProps) => {
       <div className="text-center py-10 animate-bounce-in">
         <div className="text-6xl mb-4">{passed ? "🏆" : "💪"}</div>
         <h3 className="text-2xl font-bold text-card-foreground mb-2">
-          {passed ? "Badge débloqué !" : "Presque !"}
+          {passed ? (isFinalLevel ? "🎉 Félicitations, Maître !" : "Badge débloqué !") : "Presque !"}
         </h3>
         <p className="text-muted-foreground mb-4">
           {score}/{questions.length} bonnes réponses

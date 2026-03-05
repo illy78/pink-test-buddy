@@ -86,7 +86,7 @@ const Index = () => {
             <p className="text-muted-foreground text-sm mb-4">
               Réponds correctement pour devenir <strong>{level.badge}</strong>
             </p>
-            <Quiz key={activeLevel} questions={quizzesByLevel[activeLevel]} badge={level.badge} badgeEmoji={level.badgeEmoji} />
+            <Quiz key={activeLevel} questions={quizzesByLevel[activeLevel]} badge={level.badge} badgeEmoji={level.badgeEmoji} isFinalLevel={activeLevel === 3} />
           </div>
         )}
 
