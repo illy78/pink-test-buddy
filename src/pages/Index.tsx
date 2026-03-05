@@ -144,6 +144,11 @@ const Index = () => {
               badgeEmoji={level.badgeEmoji}
               isFinalLevel={activeLevel === 3}
               onPass={() => handleQuizPass(activeLevel)}
+              onGoToNextLevel={() => {
+                const next = Math.min(activeLevel + 1, levels.length);
+                setActiveLevel(next);
+                setActiveTab("learn");
+              }}
             />
           </div>
         )}
