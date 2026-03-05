@@ -111,21 +111,21 @@ const Index = () => {
                 <ConceptCard number={i + 1} {...concept} />
               </div>
             ))}
-            <div className="pt-8 flex flex-col items-center animate-fade-in-up" style={{ animationDelay: `${level.concepts.length * 60}ms` }}>
+            <div className="pt-8 flex justify-center animate-fade-in-up" style={{ animationDelay: `${level.concepts.length * 60}ms` }}>
               <button
                 onClick={() => setActiveTab("quiz")}
-                className="relative group cursor-pointer"
+                className="relative group cursor-pointer flex items-center gap-2"
                 aria-label="Passer le quiz"
               >
-                {/* Speech bubble */}
-                <div className="absolute -top-8 left-1/2 -translate-x-1/2 bg-card border border-border rounded-full px-3 py-1 shadow-sm whitespace-nowrap">
-                  <span className="text-xs font-semibold text-primary">Quiz now?</span>
-                  <div className="absolute left-1/2 -translate-x-1/2 -bottom-1.5 w-3 h-3 bg-card border-r border-b border-border rotate-45" />
-                </div>
                 {/* Animal */}
-                <span className="text-4xl animate-wiggle inline-block group-hover:scale-125 transition-transform">
+                <span className="text-6xl animate-wiggle inline-block group-hover:scale-110 transition-transform">
                   {BADGE_CONFIG[activeLevel].emoji}
                 </span>
+                {/* Speech bubble */}
+                <div className="relative bg-card border border-border rounded-full px-4 py-1.5 shadow-sm whitespace-nowrap">
+                  <span className="text-sm font-semibold text-primary">Quiz now?</span>
+                  <div className="absolute top-1/2 -translate-y-1/2 -left-1.5 w-3 h-3 bg-card border-l border-b border-border rotate-45" />
+                </div>
               </button>
             </div>
           </div>
