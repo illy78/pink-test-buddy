@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { Lock } from "lucide-react";
+import { Lock, Heart } from "lucide-react";
 import ConceptCard from "@/components/ConceptCard";
 import Quiz from "@/components/Quiz";
 import { levels } from "@/data/concepts";
