@@ -72,7 +72,7 @@ const Quiz = ({ questions, badge, badgeEmoji, isFinalLevel, onPass, onGoToNextLe
     const passed = score >= Math.ceil(questions.length * 0.6);
     return (
       <div className="text-center py-10 animate-bounce-in">
-        <div className="text-6xl mb-4">{passed ? "🏆" : "💪"}</div>
+        <div className="text-6xl mb-4">{passed ? badgeEmoji : "💪"}</div>
         <h3 className="text-2xl font-bold text-card-foreground mb-2">
           {passed ? (isFinalLevel ? "🎉 Félicitations, Maître !" : "Badge débloqué !") : "Presque !"}
         </h3>
