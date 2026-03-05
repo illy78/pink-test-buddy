@@ -164,6 +164,14 @@ const Index = () => {
           </div>
         )}
       </main>
+      <footer className="max-w-2xl mx-auto px-4 pb-8 pt-2 text-center">
+        <button
+          onClick={() => { setUnlockedLevels(new Set([1])); setActiveLevel(1); setActiveTab("learn"); }}
+          className="text-xs text-muted-foreground underline hover:text-foreground transition-colors"
+        >
+          Réinitialiser la progression
+        </button>
+      </footer>
     </div>
   );
 };
