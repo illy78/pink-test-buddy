@@ -13,6 +13,12 @@ const tabs = [
 
 type TabId = (typeof tabs)[number]["id"];
 
+const BADGE_CONFIG: Record<number, { emoji: string; label: string }> = {
+  1: { emoji: "🐱", label: "Débutant" },
+  2: { emoji: "🐈", label: "Intermédiaire" },
+  3: { emoji: "🐯", label: "Expert" },
+};
+
 const LEVEL_ICONS = ["🌱", "🚀", "👑"];
 
 const Index = () => {
@@ -33,9 +39,19 @@ const Index = () => {
   return (
     <div className="min-h-screen bg-background">
       <header className="sticky top-0 z-10 bg-card/80 backdrop-blur-md border-b border-border">
-        <div className="max-w-2xl mx-auto px-4 py-4">
-          <h1 className="text-2xl font-extrabold text-foreground text-center">🌸 My Coach Test</h1>
-          <p className="text-center text-muted-foreground text-sm mt-1">Apprends le test en rose et en t'amusant !</p>
+        <div className="max-w-2xl mx-auto px-4 py-4 flex items-center justify-center gap-3">
+          <div className="flex flex-col items-center">
+            <div className="w-14 h-14 rounded-full border-[3px] border-primary bg-card flex items-center justify-center text-3xl shadow-md animate-pulse-pink">
+              {BADGE_CONFIG[Math.max(...Array.from(unlockedLevels))].emoji}
+            </div>
+            <span className="text-[10px] font-semibold text-primary mt-1">
+              {BADGE_CONFIG[Math.max(...Array.from(unlockedLevels))].label}
+            </span>
+          </div>
+          <div>
+            <h1 className="text-2xl font-extrabold text-foreground">🌸 My Coach Test</h1>
+            <p className="text-muted-foreground text-sm">Apprends le test en rose et en t'amusant !</p>
+          </div>
         </div>
       </header>
 
