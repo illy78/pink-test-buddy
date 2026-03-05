@@ -11,6 +11,7 @@ interface QuizProps {
   questions: QuizQuestion[];
   badge: string;
   badgeEmoji: string;
+  animalEmoji: string;
   isFinalLevel?: boolean;
   onPass?: () => void;
   onGoToNextLevel?: () => void;
@@ -40,7 +41,7 @@ const firePinkConfetti = () => {
   frame();
 };
 
-const Quiz = ({ questions, badge, badgeEmoji, isFinalLevel, onPass, onGoToNextLevel }: QuizProps) => {
+const Quiz = ({ questions, badge, badgeEmoji, animalEmoji, isFinalLevel, onPass, onGoToNextLevel }: QuizProps) => {
   const [currentQ, setCurrentQ] = useState(0);
   const [selected, setSelected] = useState<number | null>(null);
   const [score, setScore] = useState(0);
@@ -72,7 +73,7 @@ const Quiz = ({ questions, badge, badgeEmoji, isFinalLevel, onPass, onGoToNextLe
     const passed = score >= Math.ceil(questions.length * 0.6);
     return (
       <div className="text-center py-10 animate-bounce-in">
-        <div className="text-6xl mb-4">{passed ? badgeEmoji : "💪"}</div>
+        <div className="text-6xl mb-4">{passed ? animalEmoji : "💪"}</div>
         <h3 className="text-2xl font-bold text-card-foreground mb-2">
           {passed ? (isFinalLevel ? "🎉 Félicitations, Maître !" : "Badge débloqué !") : "Presque !"}
         </h3>
