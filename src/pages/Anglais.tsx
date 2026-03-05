@@ -90,14 +90,14 @@ const Anglais = () => {
       {/* Level selector (learn & quiz only) */}
       {(activeTab === "learn" || activeTab === "quiz") && (
         <div className="max-w-2xl mx-auto px-4 pt-4">
-          <div className="flex gap-2">
+          <div className="grid grid-cols-5 gap-2">
             {verbLevels.map((l) => {
               const unlocked = unlockedLevels.has(l.id);
               return (
                 <button
                   key={l.id}
                   onClick={() => unlocked && setActiveLevel(l.id)}
-                  className={`flex-1 py-3 rounded-xl text-sm font-bold transition-all duration-300 border-2 relative ${
+                  className={`py-2 rounded-xl text-xs font-bold transition-all duration-300 border-2 relative ${
                     !unlocked
                       ? "border-border bg-muted text-muted-foreground opacity-60 cursor-not-allowed"
                       : activeLevel === l.id
@@ -107,12 +107,11 @@ const Anglais = () => {
                 >
                   {!unlocked && (
                     <div className="absolute inset-0 flex items-center justify-center bg-muted/60 rounded-xl z-10">
-                      <Lock className="text-muted-foreground" size={20} />
+                      <Lock className="text-muted-foreground" size={14} />
                     </div>
                   )}
-                  <span className="block text-lg">{unlocked ? BADGE_CONFIG[l.id].emoji : LEVEL_ICONS[l.id - 1]}</span>
-                  <span className="block text-xs mt-0.5">Niveau {l.id}</span>
-                  <span className="block text-xs">{l.label}</span>
+                  <span className="block text-base">{unlocked ? BADGE_CONFIG[l.id].emoji : "🔒"}</span>
+                  <span className="block mt-0.5">{l.id}</span>
                 </button>
               );
             })}
@@ -158,7 +157,7 @@ const Anglais = () => {
               badge={level.badge}
               badgeEmoji={level.badgeEmoji}
               animalEmoji={BADGE_CONFIG[activeLevel].emoji}
-              isFinalLevel={activeLevel === 3}
+              isFinalLevel={activeLevel === 10}
               onPass={() => handleQuizPass(activeLevel)}
               onGoToNextLevel={() => {
                 const next = Math.min(activeLevel + 1, verbLevels.length);
