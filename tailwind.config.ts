@@ -91,6 +91,12 @@ export default {
           "0%, 100%": { boxShadow: "0 0 0 0 hsl(330 80% 60% / 0.4)" },
           "70%": { boxShadow: "0 0 0 10px hsl(330 80% 60% / 0)" },
         },
+        "wiggle": {
+          "0%, 100%": { transform: "rotate(-6deg) translateY(0)" },
+          "25%": { transform: "rotate(6deg) translateY(-4px)" },
+          "50%": { transform: "rotate(-4deg) translateY(0)" },
+          "75%": { transform: "rotate(4deg) translateY(-2px)" },
+        },
       },
       animation: {
         "accordion-down": "accordion-down 0.2s ease-out",
@@ -98,6 +104,7 @@ export default {
         "fade-in-up": "fade-in-up 0.5s ease-out forwards",
         "bounce-in": "bounce-in 0.6s ease-out forwards",
         "pulse-pink": "pulse-pink 2s infinite",
+        "wiggle": "wiggle 1.5s ease-in-out infinite",
       },
     },
   },
