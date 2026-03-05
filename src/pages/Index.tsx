@@ -142,6 +142,7 @@ const Index = () => {
               questions={quizzesByLevel[activeLevel]}
               badge={level.badge}
               badgeEmoji={level.badgeEmoji}
+              animalEmoji={BADGE_CONFIG[activeLevel].emoji}
               isFinalLevel={activeLevel === 3}
               onPass={() => handleQuizPass(activeLevel)}
               onGoToNextLevel={() => {
