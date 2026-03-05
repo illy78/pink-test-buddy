@@ -79,9 +79,16 @@ const Quiz = ({ questions, badge, badgeEmoji, isFinalLevel, onPass }: QuizProps)
           {score}/{questions.length} bonnes réponses
         </p>
         {passed && (
-          <div className="inline-flex items-center gap-2 bg-primary text-primary-foreground px-6 py-3 rounded-full text-lg font-bold animate-pulse-pink">
-            {badgeEmoji} {badge}
-          </div>
+          <>
+            <div className="inline-flex items-center gap-2 bg-primary text-primary-foreground px-6 py-3 rounded-full text-lg font-bold animate-pulse-pink">
+              {badgeEmoji} {badge}
+            </div>
+            <p className="text-sm text-muted-foreground mt-4 italic">
+              {isFinalLevel
+                ? "🌟 Tu as tout maîtrisé ! Tu es un vrai pro du test !"
+                : "🚀 Bravo ! Continue ton aventure avec le niveau suivant !"}
+            </p>
+          </>
         )}
         {!passed && (
           <button
