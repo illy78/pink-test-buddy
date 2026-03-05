@@ -40,7 +40,7 @@ const firePinkConfetti = () => {
   frame();
 };
 
-const Quiz = ({ questions, badge, badgeEmoji, isFinalLevel, onPass }: QuizProps) => {
+const Quiz = ({ questions, badge, badgeEmoji, isFinalLevel, onPass, onGoToNextLevel }: QuizProps) => {
   const [currentQ, setCurrentQ] = useState(0);
   const [selected, setSelected] = useState<number | null>(null);
   const [score, setScore] = useState(0);
