@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { Lock } from "lucide-react";
 import ConceptCard from "@/components/ConceptCard";
 import Quiz from "@/components/Quiz";
 import { levels } from "@/data/concepts";
@@ -12,15 +13,25 @@ const tabs = [
 
 type TabId = (typeof tabs)[number]["id"];
 
+const LEVEL_ICONS = ["🌱", "🚀", "👑"];
+
 const Index = () => {
   const [activeTab, setActiveTab] = useState<TabId>("learn");
   const [activeLevel, setActiveLevel] = useState(1);
+  const [unlockedLevels, setUnlockedLevels] = useState<Set<number>>(new Set([1]));
 
   const level = levels.find((l) => l.id === activeLevel)!;
+  const isUnlocked = unlockedLevels.has(activeLevel);
+
+  const handleQuizPass = (levelId: number) => {
+    const next = levelId + 1;
+    if (next <= levels.length) {
+      setUnlockedLevels((prev) => new Set([...prev, next]));
+    }
+  };
 
   return (
     <div className="min-h-screen bg-background">
-      {/* Header */}
       <header className="sticky top-0 z-10 bg-card/80 backdrop-blur-md border-b border-border">
         <div className="max-w-2xl mx-auto px-4 py-4">
           <h1 className="text-2xl font-extrabold text-foreground text-center">🌸 My Coach Test</h1>
@@ -28,7 +39,6 @@ const Index = () => {
         </div>
       </header>
 
-      {/* Tabs */}
       <nav className="max-w-2xl mx-auto px-4 pt-4">
         <div className="flex gap-2 bg-accent/50 p-1.5 rounded-2xl">
           {tabs.map((tab) => (
@@ -45,32 +55,40 @@ const Index = () => {
         </div>
       </nav>
 
-      {/* Level Selector (for learn & quiz) */}
       {(activeTab === "learn" || activeTab === "quiz") && (
         <div className="max-w-2xl mx-auto px-4 pt-4">
           <div className="flex gap-2">
-            {levels.map((l) => (
-              <button
-                key={l.id}
-                onClick={() => setActiveLevel(l.id)}
-                className={`flex-1 py-3 rounded-xl text-sm font-bold transition-all duration-300 border-2 ${
-                  activeLevel === l.id
-                    ? "border-primary bg-primary/10 text-primary"
-                    : "border-border bg-card text-muted-foreground hover:border-primary/30"
-                }`}
-              >
-                <span className="block text-lg">{l.id === 1 ? "🌱" : "🚀"}</span>
-                <span className="block text-xs mt-0.5">Niveau {l.id}</span>
-                <span className="block text-xs">{l.label}</span>
-              </button>
-            ))}
+            {levels.map((l) => {
+              const unlocked = unlockedLevels.has(l.id);
+              return (
+                <button
+                  key={l.id}
+                  onClick={() => unlocked && setActiveLevel(l.id)}
+                  className={`flex-1 py-3 rounded-xl text-sm font-bold transition-all duration-300 border-2 relative ${
+                    !unlocked
+                      ? "border-border bg-muted text-muted-foreground opacity-60 cursor-not-allowed"
+                      : activeLevel === l.id
+                        ? "border-primary bg-primary/10 text-primary"
+                        : "border-border bg-card text-muted-foreground hover:border-primary/30"
+                  }`}
+                >
+                  {!unlocked && (
+                    <div className="absolute inset-0 flex items-center justify-center bg-muted/60 rounded-xl z-10">
+                      <Lock className="text-muted-foreground" size={20} />
+                    </div>
+                  )}
+                  <span className="block text-lg">{LEVEL_ICONS[l.id - 1]}</span>
+                  <span className="block text-xs mt-0.5">Niveau {l.id}</span>
+                  <span className="block text-xs">{l.label}</span>
+                </button>
+              );
+            })}
           </div>
         </div>
       )}
 
-      {/* Content */}
       <main className="max-w-2xl mx-auto px-4 py-6">
-        {activeTab === "learn" && (
+        {activeTab === "learn" && isUnlocked && (
           <div className="space-y-4">
             {level.concepts.map((concept, i) => (
               <div key={`${activeLevel}-${i}`} className="animate-fade-in-up" style={{ animationDelay: `${i * 60}ms` }}>
@@ -80,13 +98,20 @@ const Index = () => {
           </div>
         )}
 
-        {activeTab === "quiz" && (
+        {activeTab === "quiz" && isUnlocked && (
           <div className="bg-card rounded-2xl p-6 shadow-md border border-border animate-fade-in-up">
             <h2 className="text-xl font-bold text-card-foreground mb-2">🏆 Débloque ton badge !</h2>
             <p className="text-muted-foreground text-sm mb-4">
               Réponds correctement pour devenir <strong>{level.badge}</strong>
             </p>
-            <Quiz key={activeLevel} questions={quizzesByLevel[activeLevel]} badge={level.badge} badgeEmoji={level.badgeEmoji} isFinalLevel={activeLevel === 3} />
+            <Quiz
+              key={activeLevel}
+              questions={quizzesByLevel[activeLevel]}
+              badge={level.badge}
+              badgeEmoji={level.badgeEmoji}
+              isFinalLevel={activeLevel === 3}
+              onPass={() => handleQuizPass(activeLevel)}
+            />
           </div>
         )}
 

@@ -12,6 +12,7 @@ interface QuizProps {
   badge: string;
   badgeEmoji: string;
   isFinalLevel?: boolean;
+  onPass?: () => void;
 }
 
 const firePinkConfetti = () => {
@@ -38,7 +39,7 @@ const firePinkConfetti = () => {
   frame();
 };
 
-const Quiz = ({ questions, badge, badgeEmoji, isFinalLevel }: QuizProps) => {
+const Quiz = ({ questions, badge, badgeEmoji, isFinalLevel, onPass }: QuizProps) => {
   const [currentQ, setCurrentQ] = useState(0);
   const [selected, setSelected] = useState<number | null>(null);
   const [score, setScore] = useState(0);
@@ -57,7 +58,10 @@ const Quiz = ({ questions, badge, badgeEmoji, isFinalLevel }: QuizProps) => {
       } else {
         const finalScore = score + (idx === q.correct ? 1 : 0);
         const passed = finalScore >= Math.ceil(questions.length * 0.6);
-        if (passed && isFinalLevel) firePinkConfetti();
+        if (passed) {
+          if (isFinalLevel) firePinkConfetti();
+          onPass?.();
+        }
         setFinished(true);
       }
     }, 1200);
